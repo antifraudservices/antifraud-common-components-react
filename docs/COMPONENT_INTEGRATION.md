@@ -67,6 +67,41 @@ UTC instant, clamping month/year changes to the last valid calendar day. The hos
 must show the result for review and the server must validate the period. Unchecked
 expiry has no scheduled end; it does not remove revocation checks.
 
+## Shared screen and disclosure accessibility
+
+Adoption requirement for a future shared component version across Antifraud,
+SOS and their consuming portals.
+
+Screens and collapsible sections accept a required localized `title`, an
+optional localized `subtitle` and an optional localized `description`. The host
+supplies the copy for the active locale. Use the subtitle for brief context and
+the description for instructions or context that helps someone use the screen
+or section. Omit empty fields and repeated copy. Demo and Test Network use
+the same component and copy contract.
+
+- A screen shows its title as the main heading for the view. The host also
+  sets a meaningful document title for each route or distinct view.
+- A collapsible section uses its title as the accessible name of the control.
+  An optional subtitle may appear beside or beneath the control. An optional
+  description appears at the start of the expanded content. Keep both
+  separate from the control's name.
+- Preserve the keyboard and expanded-state semantics of native
+  `<details>` and `<summary>`. A custom accordion uses a heading with a button
+  that exposes its expanded state and identifies its panel. Preserve visible
+  focus and verify keyboard operation and screen-reader announcement when the
+  subtitle and description are present or absent.
+- Use headings at the appropriate level. Labels, errors and other status
+  feedback inside the content retain their own accessibility semantics.
+
+The title, subtitle and description slots are a product requirement. WCAG
+provides criteria for meaningful page titles and descriptive headings and
+labels. The WAI-ARIA accordion pattern describes the interaction and state
+for a custom accordion.
+
+[Page Titled](https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html)
+· [Headings and Labels](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html)
+· [Accordion Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+
 ## Validate the consuming journey
 
 Shared interaction tests cover rendering, callbacks and local validation.
