@@ -60,3 +60,12 @@ audiences. Supply localized `copy`, `query`, `result`, `busy`/`error` state and
 callbacks for search, filter changes, location requests and clearing location.
 It renders real source provenance and optional straight-line distances. It
 never fetches, obtains browser location itself or enables booking/enrollment.
+
+## Accessibility
+
+Screens and collapsible sections use a required localized title, with an
+optional localized subtitle and description. The host supplies copy for the
+active locale. The [shared accessibility contract](docs/COMPONENT_INTEGRATION.md#shared-screen-and-disclosure-accessibility)
+covers heading hierarchy, accessible names, keyboard interaction and
+expanded-state semantics. This is an adoption requirement for a future
+shared component version.
