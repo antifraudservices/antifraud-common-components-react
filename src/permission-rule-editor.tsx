@@ -13,6 +13,7 @@ type PermissionEditorSectionGroup = Readonly<{id:string;label:string;allLabel?:s
 export type PermissionRuleEditorProps = Readonly<{
  title:string;description?:string;sector?:PermissionEditorField;purpose:PermissionEditorField
  recipient:PermissionEditorField&Readonly<{fields?:ReactNode}>
+ action?:PermissionEditorField
  decision?:PermissionEditorField
  roles:PermissionEditorSelection
  sections:Readonly<{label:string;values:readonly string[];onChange:(values:string[])=>void;groups:readonly PermissionEditorSectionGroup[];picker?:PermissionEditorSectionPicker}>
@@ -64,7 +65,7 @@ function SectionGroup({group,values,onChange,picker,label,locked,children}:Reado
 }
 
 /** One controlled form. Hosts supply permitted controls, catalogs, localization and adapters; no auth, storage, policy evaluation or network calls live here. */
-export function PermissionRuleEditor({title,description,sector,purpose,recipient,decision,roles,sections,expiry,copy,onSubmit,onCancel,busy=false,fieldsDisabled=false,disabled=false,error,notice,children,translate,submitAction,cancelAction}:PermissionRuleEditorProps){
+export function PermissionRuleEditor({title,description,sector,purpose,recipient,action,decision,roles,sections,expiry,copy,onSubmit,onCancel,busy=false,fieldsDisabled=false,disabled=false,error,notice,children,translate,submitAction,cancelAction}:PermissionRuleEditorProps){
  const titleId=useId(),feedbackId=useId()
  const label=(choice:PermissionEditorChoice)=>{const translated=choice.labelKey?translate?.(choice.labelKey,choice.label):undefined;return translated&&translated!==choice.labelKey?translated:choice.label}
  function field(item:PermissionEditorField){return <label className="afcc-permission-field"><span>{item.label}</span>{item.onChange?<select aria-label={item.label} value={item.value} onChange={event=>item.onChange?.(event.currentTarget.value)}><option value="" disabled>{copy.required}</option>{item.options.map(option=><option key={option.value} value={option.value} disabled={option.disabled}>{label(option)}</option>)}</select>:<output>{item.options.find(option=>option.value===item.value)?label(item.options.find(option=>option.value===item.value)!):''}</output>}</label>}
@@ -72,7 +73,7 @@ export function PermissionRuleEditor({title,description,sector,purpose,recipient
  return <form className="afcc-permission-editor" aria-labelledby={titleId} aria-busy={busy} onSubmit={event=>{event.preventDefault();if(!busy&&!disabled)onSubmit(event)}}>
   <h3 id={titleId}>{title}</h3>{description?<p className="afcc-permission-description">{description}</p>:null}
   <fieldset disabled={busy||fieldsDisabled} className="afcc-permission-fields">
-   {sector?field(sector):null}{field(purpose)}{field(recipient)}{recipient.fields}{decision?field(decision):null}
+   {sector?field(sector):null}{field(purpose)}{field(recipient)}{recipient.fields}{action?field(action):null}{decision?field(decision):null}
    <details className="afcc-permission-group"><summary>{roles.label}</summary>{choices(roles.options,roles.values,roles.onChange)}</details>
    <details className="afcc-permission-group"><summary>{sections.label}</summary>{sections.groups.map(group=><SectionGroup key={group.id} group={group} values={sections.values} onChange={sections.onChange} picker={sections.picker} label={label} locked={busy||fieldsDisabled}>{sections.picker?null:choices(group.options,sections.values,sections.onChange)}</SectionGroup>)}</details>
    {expiry?<div className="afcc-permission-expiry"><label><input type="checkbox" checked={expiry.enabled} onChange={event=>expiry.onEnabledChange(event.currentTarget.checked)}/>{expiry.label}</label>{expiry.enabled?field({label:expiry.periodLabel??expiry.label,value:expiry.value,options:expiry.options,onChange:expiry.onChange}):<p>{expiry.hint}</p>}</div>:null}

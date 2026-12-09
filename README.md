@@ -43,6 +43,16 @@ preserving selections outside the current filter. Use
 `createPermissionCatalogTranslator` for validated localized catalog labels and
 `resolvePermissionExpiry` for reviewed UTC expiry values.
 
+The optional `action` field describes the operation against the chosen
+record scope. A host can offer document viewing, downloading or issuer
+confirmation independently of its allow/deny decision. The host provides and
+validates the action catalogue, including the privileges of the recipient.
+
+For recipient or scope lists, pass `selectionPlaceholder` to
+`PermissionChoicePicker` to present a native select of unselected choices.
+Selected choices stay in the removable list. Omit this option to retain the
+existing search and checkbox interface.
+
 The [integration guide](docs/COMPONENT_INTEGRATION.md) describes callback
 ownership, the catalog document format, validation, retry behavior and required
 server checks. It also explains which checks belong in each consuming portal.
