@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Reuse the permission editor for host-defined actions such as viewing,
+  downloading and requesting verification. The optional controlled action
+  field is independent of the recipient, document groups and decision.
+- Let shared recipient and scope pickers offer unselected choices in a
+  native select. Selected entries appear once as removable chips.
+
 ## 1.3.1
 
 - Pin Antifraud Data 0.3.4 for the public registry query and result contracts
